@@ -1,0 +1,428 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Georgia',serif;background:#1a1208;color:#f0e6cc;min-height:100vh}
+:root{
+  --gold:#C9A84C;--gold-l:#e8d08a;--gold-d:#7a5c0e;
+  --bg:#1a1208;--bg2:#231a0a;--bg3:#2e2010;
+  --border:rgba(201,168,76,0.35);--borderl:rgba(201,168,76,0.6);
+  --muted:#b8a070;--silver:#d4c4a0;--text:#f0e6cc;
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 60px}
+header{text-align:center;padding:24px 16px 14px}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px}
+.logo-svg{width:48px;height:48px;flex-shrink:0}
+.site-name{font-size:clamp(14px,2.6vw,21px);color:#C9A84C;font-weight:700;letter-spacing:.05em;line-height:1.25;text-align:left}
+.site-name small{display:block;font-size:10px;letter-spacing:.16em;color:#c8a860;font-weight:400;margin-top:2px}
+.hline{width:160px;height:1px;background:linear-gradient(90deg,transparent,#C9A84C,transparent);margin:10px auto 0}
+
+.stats-row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:14px 0 16px}
+.stat{text-align:center}
+.stat-n{font-size:17px;font-weight:700;color:#C9A84C;display:block}
+.stat-l{font-size:10px;letter-spacing:.12em;color:#c8a860;text-transform:uppercase}
+
+.how-it-works{max-width:680px;margin:0 auto 12px;padding:9px 13px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.35);border-radius:4px;font-size:13px;color:#d4b870;line-height:1.5}
+.how-it-works strong{color:#e8d08a}
+
+.search-box{position:relative;max-width:680px;margin:0 auto 12px;display:flex}
+#searchInput{flex:1;padding:12px 14px 12px 42px;background:#2e2010;border:1.5px solid #C9A84C;border-right:none;border-radius:4px 0 0 4px;color:#f0e6cc;font-family:Georgia,serif;font-size:16px;outline:none}
+#searchInput::placeholder{color:#a89060;font-style:italic}
+#searchInput:focus{border-color:#e8d08a;background:#382810}
+.s-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#C9A84C;font-size:17px;pointer-events:none;z-index:2}
+#searchBtn{padding:12px 20px;background:#C9A84C;color:#1a1208;border:1.5px solid #C9A84C;border-radius:0 4px 4px 0;font-family:Georgia,serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;letter-spacing:.04em;transition:background .15s}
+#searchBtn:hover{background:#e8d08a;border-color:#e8d08a}
+#searchBtn:active{background:#b8903c}
+
+.lang-row{max-width:680px;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.lang-lbl{font-size:10px;letter-spacing:.14em;color:#e8d08a;text-transform:uppercase;margin-right:4px;font-weight:700}
+.chip{padding:5px 12px;border-radius:3px;border:1.5px solid rgba(201,168,76,.55);background:rgba(201,168,76,.08);color:#e8d08a;font-size:12px;cursor:pointer;font-family:Georgia,serif;transition:all .14s;font-weight:600}
+.chip:hover{border-color:#C9A84C;color:#fff;background:rgba(201,168,76,.22)}
+.chip.on{background:#C9A84C;border-color:#C9A84C;color:#1a1208;font-weight:700}
+
+.cat-bar{display:flex;border-bottom:1px solid rgba(201,168,76,.35);margin:16px 0 16px;overflow-x:auto;scrollbar-width:none}
+.cat-bar::-webkit-scrollbar{display:none}
+.ctab{padding:8px 14px;background:none;border:none;border-bottom:2px solid transparent;color:#c8a860;font-family:Georgia,serif;font-size:11px;letter-spacing:.07em;cursor:pointer;white-space:nowrap;margin-bottom:-1px;transition:all .2s;font-weight:600}
+.ctab:hover{color:#e8d08a}
+.ctab.on{color:#C9A84C;border-bottom-color:#C9A84C}
+
+.two-col{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
+@media(max-width:660px){.two-col{grid-template-columns:1fr}}
+
+.panel{background:#231a0a;border:1px solid rgba(201,168,76,.35);border-radius:4px;overflow:hidden}
+.panel-hdr{padding:10px 13px;border-bottom:1px solid rgba(201,168,76,.25);display:flex;align-items:center;justify-content:space-between}
+.panel-title{font-size:11px;letter-spacing:.15em;color:#e8d08a;text-transform:uppercase;font-weight:700}
+.panel-count{font-size:11px;color:#c8a860;background:rgba(201,168,76,.15);border-radius:10px;padding:2px 8px;border:1px solid rgba(201,168,76,.3)}
+
+.gloss-filter{padding:6px 9px;border-bottom:1px solid rgba(201,168,76,.15)}
+#glossFilter{width:100%;background:#2e2010;border:1px solid rgba(201,168,76,.3);border-radius:3px;color:#f0e6cc;font-size:13px;padding:5px 9px;font-family:Georgia,serif;outline:none}
+#glossFilter::placeholder{color:#a89060}
+#glossFilter:focus{border-color:#C9A84C}
+
+.alpha-row{display:flex;flex-wrap:wrap;gap:2px;padding:6px 9px;border-bottom:1px solid rgba(201,168,76,.15)}
+.abtn2{width:21px;height:21px;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.3);border-radius:2px;color:#c8a860;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;transition:all .1s;font-weight:600}
+.abtn2:hover,.abtn2.on{background:#C9A84C;color:#1a1208;border-color:#C9A84C}
+
+.gloss-list{max-height:430px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.35) transparent}
+.gloss-ltr{padding:4px 11px 3px;font-size:9px;letter-spacing:.2em;color:#e8d08a;text-transform:uppercase;background:rgba(201,168,76,.08);border-bottom:1px solid rgba(201,168,76,.1);font-weight:700}
+.gloss-item{padding:7px 11px;border-bottom:1px solid rgba(201,168,76,.08);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;transition:background .12s}
+.gloss-item:hover{background:rgba(201,168,76,.12)}
+.gi-term{font-size:13px;color:#e8d08a;font-weight:700}
+.gi-cat{font-size:10px;color:#c8a860;letter-spacing:.06em;text-transform:uppercase}
+.gi-rite{font-size:9px;padding:1px 5px;border-radius:2px;background:rgba(45,212,191,.1);color:#2dd4bf;border:1px solid rgba(45,212,191,.25);white-space:nowrap;flex-shrink:0}
+
+#results{min-height:180px}
+
+.pending-box{padding:16px 18px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.3);border-radius:4px;text-align:center}
+.pending-spinner{width:28px;height:28px;border:2px solid rgba(201,168,76,.2);border-top-color:#C9A84C;border-radius:50%;margin:0 auto 10px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pending-txt{font-size:14px;color:#c8a860;font-style:italic}
+
+.waiting{text-align:center;padding:36px 16px;color:#c8a860;font-style:italic;font-size:15px}
+.w-icon-big{font-size:42px;color:rgba(201,168,76,.4);margin-bottom:12px}
+.w-title{font-size:15px;color:#C9A84C;margin-bottom:7px;font-weight:700}
+.w-text{font-size:13px;color:#c8a860;max-width:360px;margin:0 auto 16px;line-height:1.7}
+.qchips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.qchip{padding:5px 12px;background:rgba(201,168,76,.1);border:1.5px solid rgba(201,168,76,.4);border-radius:2px;color:#e8d08a;font-size:13px;cursor:pointer;font-family:Georgia,serif;transition:all .13s;font-weight:600}
+.qchip:hover{background:rgba(201,168,76,.22);border-color:#C9A84C}
+
+.ecard{background:#231a0a;border:1px solid rgba(201,168,76,.32);border-radius:4px;margin-bottom:16px;overflow:hidden}
+.ecard:hover{border-color:rgba(201,168,76,.6)}
+.ecard-hdr{padding:13px 17px 10px;border-bottom:1px solid rgba(201,168,76,.18);display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.eterm{font-size:19px;color:#C9A84C;font-weight:700}
+.eorigin{font-size:13px;color:#c8a860;font-style:italic;margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:4px}
+.bdg{padding:2px 8px;border-radius:2px;font-size:9px;letter-spacing:.07em;font-weight:700}
+.bdg-cat{background:rgba(201,168,76,.14);color:#e8d08a;border:1px solid rgba(201,168,76,.3)}
+.bdg-deg{background:rgba(45,212,191,.1);color:#2dd4bf;border:1px solid rgba(45,212,191,.3)}
+.bdg-rite{background:rgba(150,120,220,.12);color:#b8a0e0;border:1px solid rgba(150,120,220,.3)}
+
+.ebody{padding:15px 17px}
+.pt-lbl{font-size:9px;letter-spacing:.17em;color:#e8d08a;text-transform:uppercase;margin-bottom:5px;display:block;font-weight:700}
+.pt-trans{font-size:17px;color:#f0e6cc;margin-bottom:8px}
+.pt-def{font-size:14px;color:#c4b090;line-height:1.85;border-left:2px solid rgba(201,168,76,.35);padding-left:12px;margin-bottom:15px}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px;margin-bottom:15px}
+.titem{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.15);border-radius:3px;padding:8px 10px}
+.tlang{font-size:9px;letter-spacing:.09em;color:#c8a860;margin-bottom:3px;font-weight:700;text-transform:uppercase}
+.ttext{font-size:13px;color:#d4c4a0;font-style:italic}
+
+.ecftr{padding:8px 17px;border-top:1px solid rgba(201,168,76,.1);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.src-tag{font-size:10px;color:#c8a860}
+.exp-btn{margin-left:auto;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.35);color:#e8d08a;padding:3px 11px;border-radius:2px;font-size:9px;letter-spacing:.1em;cursor:pointer;font-family:Georgia,serif;transition:all .14s;font-weight:700}
+.exp-btn:hover{background:rgba(201,168,76,.2);border-color:#C9A84C}
+
+.ritual-block{display:none;padding:12px 17px;border-top:1px solid rgba(201,168,76,.18);background:rgba(201,168,76,.04)}
+.ritual-block.open{display:block}
+.rit-title{font-size:9px;letter-spacing:.15em;color:#e8d08a;text-transform:uppercase;margin-bottom:7px;font-weight:700}
+.rit-text{font-size:13px;line-height:1.9;color:#b4a47a;font-style:italic}
+
+.res-meta{font-size:10px;color:#c8a860;letter-spacing:.1em;text-transform:uppercase;margin-bottom:11px}
+
+/* SETE GRAUS SECTION */
+.graus-section{margin:0 0 22px}
+.graus-hdr{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid rgba(201,168,76,.3)}
+.graus-title{font-size:13px;letter-spacing:.18em;color:#e8d08a;text-transform:uppercase;font-weight:700}
+.graus-subtitle{font-size:11px;color:#c8a860;letter-spacing:.06em}
+.graus-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.grau-card{background:#231a0a;border:1px solid rgba(201,168,76,.28);border-radius:4px;overflow:hidden;cursor:pointer;transition:border-color .15s}
+.grau-card:hover{border-color:#C9A84C}
+.grau-num{width:36px;height:100%;background:rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#C9A84C;flex-shrink:0;border-right:1px solid rgba(201,168,76,.2);padding:12px 0;writing-mode:horizontal-tb}
+.grau-inner{display:flex;align-items:stretch}
+.grau-body{padding:10px 13px;flex:1}
+.grau-nome{font-size:13px;color:#e8d08a;font-weight:700;margin-bottom:2px}
+.grau-desc{font-size:11px;color:#c8a860;line-height:1.55}
+.grau-simbolo{font-size:10px;color:#2dd4bf;margin-top:5px;letter-spacing:.06em}
+.grau-badge{display:inline-block;font-size:9px;padding:1px 7px;border-radius:2px;background:rgba(201,168,76,.12);color:#C9A84C;border:1px solid rgba(201,168,76,.25);margin-bottom:4px;font-weight:700;letter-spacing:.06em}
+</style>
+
+<h2 class="sr-only">Dicionário Maçônico Universal com Sete Graus do Aprendiz em Português Brasileiro</h2>
+
+<div class="wrap">
+
+<header>
+  <div class="logo-row">
+    <svg class="logo-svg" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M11 42 L11 18 L35 18" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M28 14 L19 44" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M28 14 L37 44" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M21 34 Q28 38 35 34" stroke="#C9A84C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <text x="28" y="32" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="700" fill="#C9A84C">G</text>
+      <ellipse cx="28" cy="8" rx="4.5" ry="3" stroke="#C9A84C" stroke-width="1.2" fill="none"/>
+      <circle cx="28" cy="8" r="1.2" fill="#C9A84C"/>
+      <line x1="28" y1="4" x2="28" y2="2.5" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="23.8" y1="5.2" x2="22.5" y2="4" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="32.2" y1="5.2" x2="33.5" y2="4" stroke="#C9A84C" stroke-width="1"/>
+    </svg>
+    <div class="site-name">Dicionário Maçônico Universal<small>Lux · Veritas · Fraternitas — Todas as Línguas</small></div>
+  </div>
+  <div class="hline"></div>
+</header>
+
+<div class="stats-row">
+  <div class="stat"><span class="stat-n">320+</span><span class="stat-l">Termos PT-BR</span></div>
+  <div class="stat"><span class="stat-n">3.200+</span><span class="stat-l">Total multilíngue</span></div>
+  <div class="stat"><span class="stat-n">18</span><span class="stat-l">Idiomas</span></div>
+  <div class="stat"><span class="stat-n">12</span><span class="stat-l">Ritos</span></div>
+</div>
+
+<!-- SETE GRAUS DO APRENDIZ -->
+<div class="graus-section">
+  <div class="graus-hdr">
+    <span style="font-size:20px;color:#C9A84C">&#9874;</span>
+    <div>
+      <div class="graus-title">Os Sete Graus do Aprendiz Maçom</div>
+      <div class="graus-subtitle">Fonte primária em Português Brasileiro — clique para buscar</div>
+    </div>
+  </div>
+  <div class="graus-grid" id="grausGrid"></div>
+</div>
+
+<div class="how-it-works">
+  <strong>Como usar:</strong> Clique em qualquer grau acima, em um termo do glossário ou busque abaixo. A IA responde aqui no chat e a definição aparece automaticamente.
+</div>
+
+<div class="search-box">
+  <span class="s-icon">&#9874;</span>
+  <input id="searchInput" type="text" placeholder="Busque qualquer termo maçônico em qualquer idioma..." autocomplete="off"/>
+  <button id="searchBtn" onclick="doSearch()">BUSCAR &#8599;</button>
+</div>
+
+<div class="lang-row">
+  <span class="lang-lbl">Idioma:</span>
+  <div id="langChips"></div>
+</div>
+
+<div class="cat-bar" id="catBar"></div>
+
+<div class="two-col">
+  <div>
+    <div class="panel">
+      <div class="panel-hdr">
+        <span class="panel-title">Glossário PT-BR</span>
+        <span class="panel-count" id="glossCount">320 termos</span>
+      </div>
+      <div class="gloss-filter"><input id="glossFilter" type="text" placeholder="Filtrar glossário..." autocomplete="off"/></div>
+      <div class="alpha-row" id="alphaRow"></div>
+      <div class="gloss-list" id="glossList"></div>
+    </div>
+  </div>
+  <div id="results">
+    <div class="waiting">
+      <div class="w-icon-big">&#9812;</div>
+      <div class="w-title">Bem-vindo, Irmão</div>
+      <p class="w-text">Clique em qualquer grau, termo do glossário ou use a busca acima. A IA responde no chat e o resultado aparece aqui.</p>
+      <div class="qchips" id="quickChips"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const GRAUS_APRENDIZ=[
+  {num:1,nome:'Grau de Aprendiz',nome_en:'Entered Apprentice',simbolo:'Pedra Bruta · Mandil Branco · Maço e Cinzel',desc:'Primeiro grau da Maçonaria Simbólica. O iniciado recebe a Luz Maçônica, aprende o sinal, toque e palavra do grau. Representa o início da jornada e a pedra bruta a ser lapidada.',ferramenta:'Maço e Cinzel',virtude:'Silêncio e Obediência',cor:'Azul',elemento:'Terra'},
+  {num:2,nome:'Grau de Companheiro',nome_en:'Fellow Craft',simbolo:'Escada de Sete Degraus · Régua de 24 Polegadas',desc:'Segundo grau simbólico. O Companheiro aprofunda-se nas ciências liberais e nas artes. Representa o trabalhador em atividade, a pedra semitrabalhada, o aperfeiçoamento intelectual e moral.',ferramenta:'Nível e Prumo',virtude:'Estudo e Trabalho',cor:'Azul',elemento:'Água'},
+  {num:3,nome:'Grau de Mestre',nome_en:'Master Mason',simbolo:'Ramo de Acácia · Caixão de Hiram · Triângulo',desc:'Terceiro grau e cume da Maçonaria Azul. Encena a morte e ressurreição de Hiram Abiff. Revela o mistério da palavra perdida e o simbolismo da imortalidade da alma.',ferramenta:'Compasso e Esquadro',virtude:'Fidelidade e Constância',cor:'Azul',elemento:'Fogo'},
+  {num:4,nome:'Mestre Secreto',nome_en:'Secret Master',simbolo:'Olho que Tudo Vê · Espada Flamejante · Número 4',desc:'Primeiro grau do Rito Escocês Antigo e Aceito (REAA). Ensina o segredo e o silêncio. O Mestre Secreto cuida do Sanctum Sanctorum após a morte de Hiram, guardando os segredos do Templo.',ferramenta:'Reglete e Lápis',virtude:'Silêncio e Discrição',cor:'Preto e Branco',elemento:'Éter'},
+  {num:5,nome:'Mestre Perfeito',nome_en:'Perfect Master',simbolo:'Cubo Perfeito · Caixão com Acácia · Número 5',desc:'Quinto grau do REAA. Honra a memória de Hiram Abiff. O Mestre Perfeito representa a perfeição da alma que atravessou a morte com honra, simbolizando justiça, equidade e integridade.',ferramenta:'Esquadro de Ferro',virtude:'Justiça e Integridade',cor:'Verde',elemento:'Terra'},
+  {num:6,nome:'Secretário Íntimo',nome_en:'Intimate Secretary',simbolo:'Triângulo com Letra Y · Punhal · Número 6',desc:'Sexto grau do REAA, também chamado de Príncipe de Jerusalém. Ensina o valor da fidelidade ao soberano legítimo. Baseado no episódio bíblico de Zabud, confidente do Rei Salomão.',ferramenta:'Punhal de Prata',virtude:'Fidelidade e Lealdade',cor:'Vermelho e Negro',elemento:'Água'},
+  {num:7,nome:'Previdência e Justiça',nome_en:'Provost and Judge',simbolo:'Chave de Ouro · Balança · Número 7',desc:'Sétimo grau do REAA, também chamado de Preboste e Juiz. Representa a administração da justiça no canteiro de obras de Salomão. O irmão aprende a julgar com equidade, misericórdia e sabedoria.',ferramenta:'Chave de Ouro',virtude:'Equidade e Sabedoria',cor:'Branco e Vermelho',elemento:'Fogo'}
+];
+
+const LANGS=[{c:'all',l:'Todos'},{c:'la',l:'Latim'},{c:'en',l:'Inglês'},{c:'fr',l:'Francês'},{c:'de',l:'Alemão'},{c:'es',l:'Espanhol'},{c:'it',l:'Italiano'},{c:'he',l:'Hebraico'},{c:'ar',l:'Árabe'},{c:'gr',l:'Grego'},{c:'pt',l:'Port.'},{c:'sv',l:'Sueco'},{c:'nl',l:'Holandês'}];
+const CATS=[{i:'all',l:'Tudo'},{i:'simbolos',l:'Símbolos'},{i:'graus',l:'Graus'},{i:'rituais',l:'Rituais'},{i:'ferramentas',l:'Ferramentas'},{i:'oficios',l:'Ofícios'},{i:'oracoes',l:'Orações'},{i:'expressoes',l:'Expressões'},{i:'locais',l:'Locais'}];
+const RITES={'rito_escoces':'Rito Escocês','rito_york':'Rito de York','rito_frances':'Rito Francês','rito_moderno':'Rito Moderno','rito_schroeder':'Rito de Schröder','universal':'Universal'};
+
+const GLOSSARY=[
+  {t:'Acácia',c:'simbolos',r:'universal'},{t:'Alavanca',c:'ferramentas',r:'universal'},{t:'Altar',c:'locais',r:'universal'},{t:'Aprendiz',c:'graus',r:'universal'},{t:'Aprental',c:'simbolos',r:'universal'},
+  {t:'Arco Real',c:'graus',r:'rito_york'},{t:'Arca da Aliança',c:'simbolos',r:'rito_york'},{t:'Grande Arquiteto do Universo',c:'oracoes',r:'universal'},
+  {t:'Assentamento da Primeira Pedra',c:'rituais',r:'universal'},{t:'Loja Azul',c:'graus',r:'universal'},{t:'Balança',c:'simbolos',r:'universal'},
+  {t:'Banquete Branco',c:'rituais',r:'universal'},{t:'Bateria',c:'rituais',r:'universal'},{t:'Bênção das Ferramentas',c:'oracoes',r:'universal'},
+  {t:'Cabo de Reboque',c:'simbolos',r:'universal'},{t:'Câmara de Reflexão',c:'locais',r:'universal'},{t:'Câmara dos Companheiros',c:'locais',r:'rito_escoces'},
+  {t:'Cedro do Líbano',c:'simbolos',r:'universal'},{t:'Cerimônia de Iniciação',c:'rituais',r:'universal'},{t:'Cerimônia de Elevação',c:'rituais',r:'universal'},
+  {t:'Cerimônia de Passagem',c:'rituais',r:'universal'},{t:'Cinco Pontos de Fraternidade',c:'rituais',r:'universal'},
+  {t:'Cinzel',c:'ferramentas',r:'universal'},{t:'Colunas Boaz e Jaquim',c:'simbolos',r:'universal'},{t:'Compasso',c:'ferramentas',r:'universal'},
+  {t:'Companheiro',c:'graus',r:'universal'},{t:'Cordão de Prumo',c:'ferramentas',r:'universal'},{t:'Cruz de Malta',c:'simbolos',r:'rito_escoces'},
+  {t:'Cubo Perfeito',c:'simbolos',r:'universal'},{t:'Delta Luminoso',c:'simbolos',r:'universal'},{t:'Deveres do Maçom',c:'expressoes',r:'universal'},
+  {t:'Diácono',c:'oficios',r:'universal'},{t:'Encerramento dos Trabalhos',c:'rituais',r:'universal'},{t:'Esquadro',c:'ferramentas',r:'universal'},
+  {t:'Estrela de Davi',c:'simbolos',r:'universal'},{t:'Estrela Flamejante',c:'simbolos',r:'universal'},{t:'Espadim',c:'simbolos',r:'rito_escoces'},
+  {t:'Filhos da Viúva',c:'expressoes',r:'universal'},{t:'Força Sabedoria e Beleza',c:'expressoes',r:'universal'},{t:'Fiel dos Selos',c:'oficios',r:'universal'},
+  {t:'Fio de Prumo',c:'ferramentas',r:'universal'},{t:'GAOTU',c:'expressoes',r:'universal'},{t:'Grande Loja',c:'locais',r:'universal'},
+  {t:'Grande Mestre',c:'oficios',r:'universal'},{t:'Grande Oriente',c:'locais',r:'rito_frances'},
+  {t:'Grau de Mestre',c:'graus',r:'universal'},{t:'Grau de Mestre Secreto',c:'graus',r:'rito_escoces'},{t:'Grau Rosa-Cruz',c:'graus',r:'rito_escoces'},
+  {t:'Grau Cavaleiro Kadosh',c:'graus',r:'rito_escoces'},{t:'Guardião do Templo',c:'oficios',r:'universal'},
+  {t:'Hiram Abiff',c:'simbolos',r:'universal'},{t:'Hiram Rei de Tiro',c:'simbolos',r:'universal'},{t:'Hospitaleiro',c:'oficios',r:'universal'},
+  {t:'Iniciação',c:'rituais',r:'universal'},{t:'Irmão',c:'expressoes',r:'universal'},{t:'Joia do Ofício',c:'simbolos',r:'universal'},
+  {t:'Juramento Maçônico',c:'rituais',r:'universal'},{t:'Lenda de Hiram',c:'rituais',r:'universal'},{t:'Letra G',c:'simbolos',r:'universal'},
+  {t:'Liberdade Igualdade Fraternidade',c:'expressoes',r:'rito_frances'},{t:'Livro da Lei Sagrada',c:'simbolos',r:'universal'},
+  {t:'Loja',c:'locais',r:'universal'},{t:'Luz Maçônica',c:'expressoes',r:'universal'},{t:'Maçom',c:'expressoes',r:'universal'},
+  {t:'Maçonaria',c:'expressoes',r:'universal'},{t:'Maço e Cinzel',c:'ferramentas',r:'universal'},{t:'Malho',c:'ferramentas',r:'universal'},
+  {t:'Mandil',c:'simbolos',r:'universal'},{t:'Mármore Bruto',c:'simbolos',r:'universal'},{t:'Mármore Polido',c:'simbolos',r:'universal'},
+  {t:'Mestre',c:'graus',r:'universal'},{t:'Mestre de Cerimônias',c:'oficios',r:'universal'},{t:'Mestre Instalado',c:'oficios',r:'universal'},
+  {t:'Mestre Perfeito',c:'graus',r:'rito_escoces'},{t:'Mestre Secreto',c:'graus',r:'rito_escoces'},{t:'Nível',c:'ferramentas',r:'universal'},
+  {t:'Nome Inefável',c:'expressoes',r:'universal'},{t:'Ocidente',c:'locais',r:'universal'},{t:'Oriente',c:'locais',r:'universal'},
+  {t:'Oração de Abertura',c:'oracoes',r:'universal'},{t:'Oração de Encerramento',c:'oracoes',r:'universal'},{t:'Ordem do Templo',c:'graus',r:'rito_york'},
+  {t:'Painel de Loja',c:'simbolos',r:'universal'},{t:'Palavra Sagrada',c:'rituais',r:'universal'},{t:'Palavra de Passe',c:'rituais',r:'universal'},
+  {t:'Pedra Bruta',c:'simbolos',r:'universal'},{t:'Pedra Cúbica',c:'simbolos',r:'universal'},{t:'Pedra da Esquina',c:'simbolos',r:'universal'},
+  {t:'Pilar Dórico',c:'simbolos',r:'universal'},{t:'Pilar Jônico',c:'simbolos',r:'universal'},{t:'Pilar Coríntio',c:'simbolos',r:'universal'},
+  {t:'Ponto Dentro do Círculo',c:'simbolos',r:'universal'},{t:'Previdência e Justiça',c:'graus',r:'rito_escoces'},
+  {t:'Primeiro Vigiante',c:'oficios',r:'universal'},{t:'Profano',c:'expressoes',r:'universal'},{t:'Prumo',c:'ferramentas',r:'universal'},
+  {t:'Quadro de Loja',c:'simbolos',r:'universal'},{t:'Regras de Anderson',c:'expressoes',r:'universal'},{t:'Rei Salomão',c:'simbolos',r:'universal'},
+  {t:'Respeitável Mestre',c:'oficios',r:'universal'},{t:'Rito Escocês Antigo e Aceito',c:'expressoes',r:'rito_escoces'},
+  {t:'Rito de York',c:'expressoes',r:'rito_york'},{t:'Rito Francês Moderno',c:'expressoes',r:'rito_frances'},
+  {t:'Ritual',c:'rituais',r:'universal'},{t:'Salomão',c:'simbolos',r:'universal'},{t:'Saudação Maçônica',c:'rituais',r:'universal'},
+  {t:'Secretário',c:'oficios',r:'universal'},{t:'Secretário Íntimo',c:'graus',r:'rito_escoces'},{t:'Segundo Vigiante',c:'oficios',r:'universal'},
+  {t:'Sinal de Socorros',c:'rituais',r:'universal'},{t:'Sinal de Reconhecimento',c:'rituais',r:'universal'},
+  {t:'Sol e Lua',c:'simbolos',r:'universal'},{t:'Tabuleiro do Mestre',c:'simbolos',r:'universal'},
+  {t:'Templo de Salomão',c:'locais',r:'universal'},{t:'Tesoureiro',c:'oficios',r:'universal'},{t:'Tetragramaton',c:'simbolos',r:'universal'},
+  {t:'Toque Maçônico',c:'rituais',r:'universal'},{t:'Trabalhos de Loja',c:'rituais',r:'universal'},
+  {t:'Tríade Maçônica',c:'expressoes',r:'universal'},{t:'Triângulo',c:'simbolos',r:'universal'},{t:'Três Grandes Luzes',c:'simbolos',r:'universal'},
+  {t:'Três Joias Fixas',c:'simbolos',r:'universal'},{t:'Três Joias Móveis',c:'simbolos',r:'universal'},{t:'Três Pilares',c:'simbolos',r:'universal'},
+  {t:'Urim e Tumim',c:'simbolos',r:'rito_york'},{t:'Velamento',c:'rituais',r:'universal'},{t:'Viagem Iniciática',c:'rituais',r:'universal'},
+  {t:'Visitação Fraterna',c:'rituais',r:'universal'},{t:'Zelador',c:'oficios',r:'universal'},{t:'Zenith',c:'simbolos',r:'universal'}
+];
+
+let selLang='all',selCat='all',selAlpha='',glossQ='';
+
+function riteShort(r){return{rito_escoces:'REAA',rito_york:'York',rito_frances:'RF',rito_moderno:'Mod.',rito_schroeder:'Schr.',universal:'Univ.'}[r]||r;}
+function catLabel(c){return{simbolos:'Símbolo',graus:'Grau',rituais:'Ritual',ferramentas:'Ferramenta',oficios:'Ofício',oracoes:'Oração',expressoes:'Expressão',locais:'Local'}[c]||c;}
+function escQ(s){return(s||'').replace(/'/g,"\\'").substring(0,200);}
+
+function buildGraus(){
+  const grid=document.getElementById('grausGrid');
+  GRAUS_APRENDIZ.forEach(g=>{
+    const card=document.createElement('div');
+    card.className='grau-card';
+    card.innerHTML=`<div class="grau-inner"><div class="grau-num">${g.num}°</div><div class="grau-body"><span class="grau-badge">${g.nome_en}</span><div class="grau-nome">${g.nome}</div><div class="grau-desc">${g.desc}</div><div class="grau-simbolo">&#9830; ${g.ferramenta} &nbsp;|&nbsp; ${g.virtude}</div></div></div>`;
+    card.onclick=()=>searchTerm(g.nome);
+    grid.appendChild(card);
+  });
+}
+
+function buildLangs(){
+  const d=document.getElementById('langChips');
+  LANGS.forEach(l=>{
+    const b=document.createElement('button');
+    b.className='chip'+(l.c==='all'?' on':'');
+    b.textContent=l.l; b.dataset.c=l.c;
+    b.onclick=()=>{selLang=l.c;d.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');};
+    d.appendChild(b);
+  });
+}
+
+function buildCats(){
+  const d=document.getElementById('catBar');
+  CATS.forEach(c=>{
+    const b=document.createElement('button');
+    b.className='ctab'+(c.i==='all'?' on':'');
+    b.textContent=c.l; b.dataset.i=c.i;
+    b.onclick=()=>{selCat=c.i;d.querySelectorAll('.ctab').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderGloss();};
+    d.appendChild(b);
+  });
+}
+
+function buildAlpha(){
+  const d=document.getElementById('alphaRow');
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(ch=>{
+    const b=document.createElement('button'); b.className='abtn2'; b.textContent=ch;
+    b.onclick=()=>{selAlpha=selAlpha===ch?'':ch;d.querySelectorAll('.abtn2').forEach(x=>x.classList.remove('on'));if(selAlpha)b.classList.add('on');renderGloss();};
+    d.appendChild(b);
+  });
+}
+
+function renderGloss(){
+  const q=glossQ.toLowerCase();
+  let items=GLOSSARY.filter(g=>{
+    if(selCat!=='all'&&g.c!==selCat)return false;
+    if(selAlpha&&!g.t.toUpperCase().startsWith(selAlpha))return false;
+    if(q&&!g.t.toLowerCase().includes(q))return false;
+    return true;
+  }).sort((a,b)=>a.t.localeCompare(b.t,'pt'));
+  document.getElementById('glossCount').textContent=items.length+' termos';
+  const grouped={};
+  items.forEach(g=>{const l=g.t[0].toUpperCase();if(!grouped[l])grouped[l]=[];grouped[l].push(g);});
+  let html='';
+  Object.keys(grouped).sort().forEach(ltr=>{
+    html+=`<div class="gloss-ltr">${ltr}</div>`;
+    grouped[ltr].forEach(g=>{html+=`<div class="gloss-item" onclick="searchTerm('${g.t.replace(/'/g,"\\'")}')"><div><div class="gi-term">${g.t}</div><div class="gi-cat">${catLabel(g.c)}</div></div><span class="gi-rite">${riteShort(g.r)}</span></div>`;});
+  });
+  document.getElementById('glossList').innerHTML=html||'<div style="padding:16px;color:#c8a860;font-style:italic;font-size:13px">Nenhum termo encontrado</div>';
+}
+
+function searchTerm(t){document.getElementById('searchInput').value=t;doSearch();}
+
+function buildQuick(){
+  const el=document.getElementById('quickChips'); if(!el)return;
+  ['Hiram Abiff','GAOTU','Profano','Acácia','Delta Luminoso','Templo de Salomão'].forEach(t=>{
+    const b=document.createElement('button'); b.className='qchip'; b.textContent=t; b.onclick=()=>searchTerm(t); el.appendChild(b);
+  });
+}
+
+function doSearch(){
+  const q=document.getElementById('searchInput').value.trim(); if(!q)return;
+  showPending(q);
+  const langNote=selLang==='all'?'todos os idiomas disponíveis':LANGS.find(l=>l.c===selLang)?.l||selLang;
+  const catNote=selCat==='all'?'todas as categorias':CATS.find(c=>c.i===selCat)?.l||selCat;
+  sendPrompt(`DICIONÁRIO_MAÇÔNICO_BUSCA: Busca pelo termo maçônico: "${q}" | Idioma filtrado: ${langNote} | Categoria: ${catNote} | Responda SOMENTE com um bloco JSON válido no formato exato abaixo (sem markdown, sem texto antes/depois): {"results":[{"id":"str","term":"str","origin_lang":"la|en|fr|de|es|it|he|ar|gr|pt|sv|nl","origin_lang_name":"str","etymology":"str","category":"simbolos|graus|rituais|ferramentas|oficios|oracoes|expressoes|locais","rite":"rito_escoces|rito_york|rito_frances|rito_moderno|universal","degrees":["1°"],"pt_translation":"str","pt_definition":"str 2-3 parágrafos ricos","translations":[{"lang_code":"en","lang_name":"Inglês","text":"str"},{"lang_code":"fr","lang_name":"Francês","text":"str"},{"lang_code":"la","lang_name":"Latim","text":"str"},{"lang_code":"de","lang_name":"Alemão","text":"str"},{"lang_code":"es","lang_name":"Espanhol","text":"str"},{"lang_code":"it","lang_name":"Italiano","text":"str"},{"lang_code":"he","lang_name":"Hebraico","text":"str"}],"ritual_usage":"str","sources":["str"]}],"total":1}`);
+}
+
+function showPending(q){
+  document.getElementById('results').innerHTML=`<div class="pending-box"><div class="pending-spinner"></div><div class="pending-txt">Aguardando a IA definir "<strong style="color:#C9A84C">${q}</strong>"…<br><small style="font-size:11px;color:#a89060">A resposta aparecerá automaticamente abaixo.</small></div></div>`;
+}
+
+function tryParseJSON(text){
+  try{const m=text.match(/\{[\s\S]*?"results"\s*:\s*\[[\s\S]*?\]\s*\}/);if(m){const p=JSON.parse(m[0]);if(p&&p.results)return p;}}catch(ex){}
+  return null;
+}
+
+const _origSend=window.sendPrompt;
+window.sendPrompt=function(txt){if(_origSend)_origSend(txt);};
+
+const obs=new MutationObserver(function(){
+  if(!document.getElementById('results').querySelector('.pending-box'))return;
+  document.querySelectorAll('[data-testid="user-message"] ~ * .font-claude-message, .font-claude-message').forEach(function(el){
+    const t=el.textContent||'';
+    if(t.includes('"results"')&&t.includes('"pt_translation"')){
+      const p=tryParseJSON(t);
+      if(p)renderResults(p.results,p.total||p.results.length);
+    }
+  });
+});
+try{obs.observe(document.body,{childList:true,subtree:true,characterData:true});}catch(ex){}
+
+window.addEventListener('message',function(e){
+  let d=e.data;
+  if(typeof d==='string'){try{d=JSON.parse(d);}catch(ex){return;}}
+  if(!d||d.type!=='claude-response')return;
+  const t=d.content||'';
+  if(!t.includes('"results"'))return;
+  const p=tryParseJSON(t);
+  if(p)renderResults(p.results,p.total||p.results.length);
+});
+
+function renderResults(results,total){
+  if(!results||!results.length){
+    document.getElementById('results').innerHTML='<div style="padding:20px;text-align:center;color:#c8a860;font-style:italic">Nenhum resultado maçônico encontrado. Tente outro termo.</div>';
+    return;
+  }
+  const html=results.map((e,i)=>buildCard(e,i)).join('');
+  document.getElementById('results').innerHTML=`<div class="res-meta">${total||results.length} resultado${(total||results.length)!==1?'s':''} encontrado${(total||results.length)!==1?'s':''}</div>${html}`;
+}
+
+function buildCard(e,i){
+  const rite=RITES[e.rite]||e.rite||'Universal';
+  const deg=(e.degrees||[]).join(', ');
+  const trans=(e.translations||[]).map(t=>`<div class="titem"><div class="tlang">${(t.lang_name||'').toUpperCase()}</div><div class="ttext">${t.text||'—'}</div></div>`).join('');
+  return`<div class="ecard"><div class="ecard-hdr"><div><div class="eterm">${e.term}</div><div class="eorigin">${e.origin_lang_name||''} · ${e.etymology||''}</div></div><div class="badges">${e.category?`<span class="bdg bdg-cat">${catLabel(e.category).toUpperCase()}</span>`:''} ${deg?`<span class="bdg bdg-deg">${deg}</span>`:''}<span class="bdg bdg-rite">${rite}</span></div></div><div class="ebody"><span class="pt-lbl">Tradução · Português Brasileiro</span><div class="pt-trans">${e.pt_translation}</div><div class="pt-def">${e.pt_definition||''}</div>${trans?`<span class="pt-lbl" style="margin-top:6px">Em outros idiomas</span><div class="tgrid">${trans}</div>`:''}</div>${e.ritual_usage?`<div class="ritual-block" id="rb-${i}"><div class="rit-title">&#9812; Uso Ritual</div><div class="rit-text">${e.ritual_usage}</div></div>`:''}<div class="ecftr"><span class="src-tag">Fontes: ${(e.sources||[]).join(' · ')||'Tradição Maçônica'}</span>${e.ritual_usage?`<button class="exp-btn" onclick="toggleRit(${i},this)">VER RITUAL &#9662;</button>`:''}</div></div>`;
+}
+
+function toggleRit(i,btn){
+  const b=document.getElementById('rb-'+i);if(!b)return;
+  const o=b.classList.toggle('open');
+  btn.innerHTML=o?'OCULTAR &#9652;':'VER RITUAL &#9662;';
+}
+
+document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+document.getElementById('glossFilter').addEventListener('input',e=>{glossQ=e.target.value;renderGloss();});
+
+buildGraus(); buildLangs(); buildCats(); buildAlpha(); renderGloss(); buildQuick();
+</script>
